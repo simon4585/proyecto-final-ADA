@@ -1,0 +1,206 @@
+{
+  "alfa": 0.3,
+  "tipos": [
+    {
+      "nombre": "Agua",
+      "indivisible": false
+    },
+    {
+      "nombre": "Alimentos",
+      "indivisible": false
+    },
+    {
+      "nombre": "Kits de aseo",
+      "indivisible": true
+    }
+  ],
+  "prioridades": [
+    {
+      "nombre": "Crítica",
+      "peso": 4,
+      "critica": true
+    },
+    {
+      "nombre": "Alta",
+      "peso": 3,
+      "critica": false
+    },
+    {
+      "nombre": "Media",
+      "peso": 2,
+      "critica": false
+    },
+    {
+      "nombre": "Baja",
+      "peso": 1,
+      "critica": false
+    }
+  ],
+  "centros": [
+    {
+      "nombre": "C1",
+      "capacidad_despacho": 45,
+      "activo": true,
+      "inventario": {
+        "Agua": 20,
+        "Alimentos": 23,
+        "Kits de aseo": 26
+      },
+      "reserva": {}
+    },
+    {
+      "nombre": "C2",
+      "capacidad_despacho": 75,
+      "activo": true,
+      "inventario": {
+        "Agua": 25,
+        "Alimentos": 28,
+        "Kits de aseo": 20
+      },
+      "reserva": {
+        "Agua": 2,
+        "Alimentos": 2,
+        "Kits de aseo": 2
+      }
+    },
+    {
+      "nombre": "C3",
+      "capacidad_despacho": 105,
+      "activo": true,
+      "inventario": {
+        "Agua": 30,
+        "Alimentos": 22,
+        "Kits de aseo": 25
+      },
+      "reserva": {}
+    }
+  ],
+  "zonas": [
+    {
+      "nombre": "Z1",
+      "poblacion": 500,
+      "prioridad": "Crítica",
+      "demanda": {
+        "Agua": 20,
+        "Alimentos": 31,
+        "Kits de aseo": 26
+      }
+    },
+    {
+      "nombre": "Z2",
+      "poblacion": 600,
+      "prioridad": "Alta",
+      "demanda": {
+        "Agua": 27,
+        "Alimentos": 22,
+        "Kits de aseo": 33
+      }
+    },
+    {
+      "nombre": "Z3",
+      "poblacion": 700,
+      "prioridad": "Media",
+      "demanda": {
+        "Agua": 34,
+        "Alimentos": 29,
+        "Kits de aseo": 24
+      }
+    },
+    {
+      "nombre": "Z4",
+      "poblacion": 800,
+      "prioridad": "Alta",
+      "demanda": {
+        "Agua": 25,
+        "Alimentos": 20,
+        "Kits de aseo": 31
+      }
+    }
+  ],
+  "rutas": [
+    {
+      "origen": "C1",
+      "destino": "Z1",
+      "disponible": false,
+      "costo": 1,
+      "capacidad": 40
+    },
+    {
+      "origen": "C1",
+      "destino": "Z2",
+      "disponible": false,
+      "costo": 2,
+      "capacidad": 47
+    },
+    {
+      "origen": "C1",
+      "destino": "Z3",
+      "disponible": true,
+      "costo": 3,
+      "capacidad": 54
+    },
+    {
+      "origen": "C1",
+      "destino": "Z4",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 61
+    },
+    {
+      "origen": "C2",
+      "destino": "Z1",
+      "disponible": true,
+      "costo": 2,
+      "capacidad": 53
+    },
+    {
+      "origen": "C2",
+      "destino": "Z2",
+      "disponible": true,
+      "costo": 3,
+      "capacidad": 60
+    },
+    {
+      "origen": "C2",
+      "destino": "Z3",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 67
+    },
+    {
+      "origen": "C2",
+      "destino": "Z4",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 74
+    },
+    {
+      "origen": "C3",
+      "destino": "Z1",
+      "disponible": true,
+      "costo": 3,
+      "capacidad": 66
+    },
+    {
+      "origen": "C3",
+      "destino": "Z2",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 73
+    },
+    {
+      "origen": "C3",
+      "destino": "Z3",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 80
+    },
+    {
+      "origen": "C3",
+      "destino": "Z4",
+      "disponible": true,
+      "costo": 1,
+      "capacidad": 87
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # Entorno virtual
 venv/
 .venv/
+.venv313/
 env/
 
 # Python
