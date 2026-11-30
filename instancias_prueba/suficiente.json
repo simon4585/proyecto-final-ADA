@@ -1,0 +1,414 @@
+{
+  "alfa": 0.3,
+  "tipos": [
+    {
+      "nombre": "Agua",
+      "indivisible": false
+    },
+    {
+      "nombre": "Alimentos",
+      "indivisible": false
+    },
+    {
+      "nombre": "Kits de aseo",
+      "indivisible": true
+    },
+    {
+      "nombre": "Medicinas",
+      "indivisible": false
+    }
+  ],
+  "prioridades": [
+    {
+      "nombre": "Crítica",
+      "peso": 4,
+      "critica": true
+    },
+    {
+      "nombre": "Alta",
+      "peso": 3,
+      "critica": false
+    },
+    {
+      "nombre": "Media",
+      "peso": 2,
+      "critica": false
+    },
+    {
+      "nombre": "Baja",
+      "peso": 1,
+      "critica": false
+    }
+  ],
+  "centros": [
+    {
+      "nombre": "C1",
+      "capacidad_despacho": 250,
+      "activo": true,
+      "inventario": {
+        "Agua": 240,
+        "Alimentos": 260,
+        "Kits de aseo": 280,
+        "Medicinas": 300
+      },
+      "reserva": {}
+    },
+    {
+      "nombre": "C2",
+      "capacidad_despacho": 290,
+      "activo": true,
+      "inventario": {
+        "Agua": 275,
+        "Alimentos": 295,
+        "Kits de aseo": 315,
+        "Medicinas": 335
+      },
+      "reserva": {
+        "Agua": 2,
+        "Alimentos": 2,
+        "Kits de aseo": 2,
+        "Medicinas": 2
+      }
+    },
+    {
+      "nombre": "C3",
+      "capacidad_despacho": 330,
+      "activo": true,
+      "inventario": {
+        "Agua": 310,
+        "Alimentos": 330,
+        "Kits de aseo": 350,
+        "Medicinas": 370
+      },
+      "reserva": {}
+    },
+    {
+      "nombre": "C4",
+      "capacidad_despacho": 370,
+      "activo": true,
+      "inventario": {
+        "Agua": 345,
+        "Alimentos": 365,
+        "Kits de aseo": 385,
+        "Medicinas": 405
+      },
+      "reserva": {}
+    }
+  ],
+  "zonas": [
+    {
+      "nombre": "Z1",
+      "poblacion": 500,
+      "prioridad": "Crítica",
+      "demanda": {
+        "Agua": 20,
+        "Alimentos": 31,
+        "Kits de aseo": 26,
+        "Medicinas": 21
+      }
+    },
+    {
+      "nombre": "Z2",
+      "poblacion": 600,
+      "prioridad": "Alta",
+      "demanda": {
+        "Agua": 27,
+        "Alimentos": 22,
+        "Kits de aseo": 33,
+        "Medicinas": 28
+      }
+    },
+    {
+      "nombre": "Z3",
+      "poblacion": 700,
+      "prioridad": "Media",
+      "demanda": {
+        "Agua": 34,
+        "Alimentos": 29,
+        "Kits de aseo": 24,
+        "Medicinas": 35
+      }
+    },
+    {
+      "nombre": "Z4",
+      "poblacion": 800,
+      "prioridad": "Alta",
+      "demanda": {
+        "Agua": 25,
+        "Alimentos": 20,
+        "Kits de aseo": 31,
+        "Medicinas": 26
+      }
+    },
+    {
+      "nombre": "Z5",
+      "poblacion": 900,
+      "prioridad": "Crítica",
+      "demanda": {
+        "Agua": 32,
+        "Alimentos": 27,
+        "Kits de aseo": 22,
+        "Medicinas": 33
+      }
+    },
+    {
+      "nombre": "Z6",
+      "poblacion": 1000,
+      "prioridad": "Alta",
+      "demanda": {
+        "Agua": 23,
+        "Alimentos": 34,
+        "Kits de aseo": 29,
+        "Medicinas": 24
+      }
+    },
+    {
+      "nombre": "Z7",
+      "poblacion": 1100,
+      "prioridad": "Media",
+      "demanda": {
+        "Agua": 30,
+        "Alimentos": 25,
+        "Kits de aseo": 20,
+        "Medicinas": 31
+      }
+    },
+    {
+      "nombre": "Z8",
+      "poblacion": 1200,
+      "prioridad": "Alta",
+      "demanda": {
+        "Agua": 21,
+        "Alimentos": 32,
+        "Kits de aseo": 27,
+        "Medicinas": 22
+      }
+    }
+  ],
+  "rutas": [
+    {
+      "origen": "C1",
+      "destino": "Z1",
+      "disponible": false,
+      "costo": 1,
+      "capacidad": 250
+    },
+    {
+      "origen": "C1",
+      "destino": "Z2",
+      "disponible": false,
+      "costo": 2,
+      "capacidad": 261
+    },
+    {
+      "origen": "C1",
+      "destino": "Z3",
+      "disponible": true,
+      "costo": 3,
+      "capacidad": 272
+    },
+    {
+      "origen": "C1",
+      "destino": "Z4",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 283
+    },
+    {
+      "origen": "C1",
+      "destino": "Z5",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 294
+    },
+    {
+      "origen": "C1",
+      "destino": "Z6",
+      "disponible": true,
+      "costo": 1,
+      "capacidad": 305
+    },
+    {
+      "origen": "C1",
+      "destino": "Z7",
+      "disponible": true,
+      "costo": 2,
+      "capacidad": 316
+    },
+    {
+      "origen": "C1",
+      "destino": "Z8",
+      "disponible": false,
+      "costo": 3,
+      "capacidad": 327
+    },
+    {
+      "origen": "C2",
+      "destino": "Z1",
+      "disponible": true,
+      "costo": 2,
+      "capacidad": 275
+    },
+    {
+      "origen": "C2",
+      "destino": "Z2",
+      "disponible": true,
+      "costo": 3,
+      "capacidad": 286
+    },
+    {
+      "origen": "C2",
+      "destino": "Z3",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 297
+    },
+    {
+      "origen": "C2",
+      "destino": "Z4",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 308
+    },
+    {
+      "origen": "C2",
+      "destino": "Z5",
+      "disponible": true,
+      "costo": 1,
+      "capacidad": 319
+    },
+    {
+      "origen": "C2",
+      "destino": "Z6",
+      "disponible": true,
+      "costo": 2,
+      "capacidad": 330
+    },
+    {
+      "origen": "C2",
+      "destino": "Z7",
+      "disponible": false,
+      "costo": 3,
+      "capacidad": 341
+    },
+    {
+      "origen": "C2",
+      "destino": "Z8",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 352
+    },
+    {
+      "origen": "C3",
+      "destino": "Z1",
+      "disponible": true,
+      "costo": 3,
+      "capacidad": 300
+    },
+    {
+      "origen": "C3",
+      "destino": "Z2",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 311
+    },
+    {
+      "origen": "C3",
+      "destino": "Z3",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 322
+    },
+    {
+      "origen": "C3",
+      "destino": "Z4",
+      "disponible": true,
+      "costo": 1,
+      "capacidad": 333
+    },
+    {
+      "origen": "C3",
+      "destino": "Z5",
+      "disponible": true,
+      "costo": 2,
+      "capacidad": 344
+    },
+    {
+      "origen": "C3",
+      "destino": "Z6",
+      "disponible": false,
+      "costo": 3,
+      "capacidad": 355
+    },
+    {
+      "origen": "C3",
+      "destino": "Z7",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 366
+    },
+    {
+      "origen": "C3",
+      "destino": "Z8",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 377
+    },
+    {
+      "origen": "C4",
+      "destino": "Z1",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 325
+    },
+    {
+      "origen": "C4",
+      "destino": "Z2",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 336
+    },
+    {
+      "origen": "C4",
+      "destino": "Z3",
+      "disponible": true,
+      "costo": 1,
+      "capacidad": 347
+    },
+    {
+      "origen": "C4",
+      "destino": "Z4",
+      "disponible": true,
+      "costo": 2,
+      "capacidad": 358
+    },
+    {
+      "origen": "C4",
+      "destino": "Z5",
+      "disponible": false,
+      "costo": 3,
+      "capacidad": 369
+    },
+    {
+      "origen": "C4",
+      "destino": "Z6",
+      "disponible": true,
+      "costo": 4,
+      "capacidad": 380
+    },
+    {
+      "origen": "C4",
+      "destino": "Z7",
+      "disponible": true,
+      "costo": 5,
+      "capacidad": 391
+    },
+    {
+      "origen": "C4",
+      "destino": "Z8",
+      "disponible": true,
+      "costo": 1,
+      "capacidad": 252
+    }
+  ]
+}
