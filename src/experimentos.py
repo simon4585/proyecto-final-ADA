@@ -1,4 +1,5 @@
 import csv
+import math
 from statistics import median
 from pathlib import Path
 
@@ -73,7 +74,12 @@ def crear_instancias_prueba() -> dict[str, Escenario]:
                         disponible = demanda_tipo * 0.65 * peso_centro / suma_pesos
                     else:
                         disponible = 0
-                    inventario[tipo.nombre] = disponible + reserva_tipo
+                    cantidad = disponible + reserva_tipo
+                    inventario[tipo.nombre] = (
+                        math.floor(cantidad)
+                        if tipo.indivisible
+                        else round(cantidad, 2)
+                    )
             else:
                 inventario = {
                     tipo.nombre: 20 + ((indice * 5 + tipo_indice * 3) % 11)
@@ -89,7 +95,10 @@ def crear_instancias_prueba() -> dict[str, Escenario]:
                 capacidad_despacho=(
                     250 + indice * 40
                     if nombre == "suficiente"
-                    else sum(inventario.values()) * (0.85 + 0.03 * (indice % 4))
+                    else round(
+                        sum(inventario.values()) * (0.85 + 0.03 * (indice % 4)),
+                        2,
+                    )
                     if nombre in {"mediana", "grande", "estres"}
                     else 45 + ((indice * 30) % 90)
                 ),
