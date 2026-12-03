@@ -49,7 +49,7 @@ class Escenario:
     rutas: list[Ruta] = field(default_factory=list)
     alfa: float = 0.3          # fracción mínima para zonas críticas (R5)
 
-    # --- Utilidades que usará el constructor del modelo ---
+    #Utilidades que usará el constructor del modelo
     def prioridad_de(self, zona: Zona) -> Prioridad:
         return next(p for p in self.prioridades if p.nombre == zona.prioridad)
 

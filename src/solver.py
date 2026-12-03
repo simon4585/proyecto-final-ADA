@@ -7,7 +7,7 @@ from src.modelo import ModeloConstruido
 
 @dataclass
 class SolucionCruda:
-    estado: str                    # "Optimal", "Infeasible", "Unbounded", ...
+    estado: str                    # "Optimal", "Infeasible", "Unbounded"
     mensaje: str                   # explicación del estado para el usuario
     valor_objetivo: float | None = None
     valores_x: dict = field(default_factory=dict)   # (centro, zona, tipo) -> cantidad enviada

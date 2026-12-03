@@ -27,7 +27,7 @@ def construir_modelo(esc: Escenario) -> ModeloConstruido:
     zonas = [z.nombre for z in esc.zonas]
     tipos = [t.nombre for t in esc.tipos]
 
-    # ----- Parámetros del modelo, guardados en diccionarios -----
+    #Parámetros del modelo, guardados en diccionarios
     inv, reserva, desp = {}, {}, {}
     for c in esc.centros:
         desp[c.nombre] = c.capacidad_despacho
@@ -46,7 +46,7 @@ def construir_modelo(esc: Escenario) -> ModeloConstruido:
 
     indivisible = {t.nombre: t.indivisible for t in esc.tipos}
 
-    # Una ruta bloqueada o que no existe tiene capacidad 0
+    #Una ruta bloqueada o que no existe tiene capacidad 0
     cap, costo = {}, {}
     for c in centros:
         for z in zonas:
@@ -54,10 +54,10 @@ def construir_modelo(esc: Escenario) -> ModeloConstruido:
             cap[c, z] = r.capacidad if (r and r.disponible) else 0
             costo[c, z] = r.costo if r else 0
 
-    # Solo hay variables para los pares (zona, tipo) con demanda
+    #Solo hay variables para los pares (zona, tipo) con demanda
     pares = [(z, t) for z in zonas for t in tipos if dem[z, t] > 0]
 
-    # ----- Variables -----
+    #Variables
     x = {}
     for c in centros:
         for z, t in pares:
@@ -68,17 +68,17 @@ def construir_modelo(esc: Escenario) -> ModeloConstruido:
     for z, t in pares:
         n[z, t] = prob.add_variable(f"n{len(n)}", 0, None, pulp.LpContinuous)
 
-    # ----- Valor de eps: el costo solo desempata, nunca le gana a la cobertura -----
+    #Valor de eps: el costo solo desempata, nunca le gana a la cobertura
     costo_max = sum(costo[c, z] * min(inv[c, t], cap[c, z], dem[z, t]) for c, z, t in x)
     mejora_minima = min((peso[z] / dem[z, t] for z, t in pares), default=0)
     eps = 0.5 * mejora_minima / costo_max if costo_max > 0 else 0
 
-    # ----- Función objetivo -----
+    #Función objetivo
     no_atendida = pulp.lpSum(peso[z] * n[z, t] / dem[z, t] for z, t in pares)
     costo_total = pulp.lpSum(costo[c, z] * x[c, z, t] for c, z, t in x)
     prob += no_atendida + eps * costo_total
 
-    # ----- Restricciones -----
+    #Restricciones
     for c in centros:
         # R1: inventario (dejando la reserva mínima)
         for t in tipos:
