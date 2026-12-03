@@ -51,29 +51,29 @@
   "centros": [
     {
       "nombre": "C1",
-      "capacidad_despacho": 261.85536398467434,
+      "capacidad_despacho": 259.97,
       "activo": true,
       "inventario": {
-        "Agua": 51.61398467432951,
-        "Alimentos": 51.2404214559387,
-        "Kits de aseo": 50.8668582375479,
-        "Kits de cocina": 51.48946360153258,
-        "Kits de descanso": 51.11590038314176,
-        "Kits primera infancia": 51.73850574712644
+        "Agua": 51.61,
+        "Alimentos": 51.24,
+        "Kits de aseo": 50,
+        "Kits de cocina": 51,
+        "Kits de descanso": 51,
+        "Kits primera infancia": 51
       },
       "reserva": {}
     },
     {
       "nombre": "C2",
-      "capacidad_despacho": 346.72067432950195,
+      "capacidad_despacho": 345.44,
       "activo": true,
       "inventario": {
-        "Agua": 66.00134099616858,
-        "Alimentos": 65.538122605364,
-        "Kits de aseo": 65.0749042145594,
-        "Kits de cocina": 65.84693486590041,
-        "Kits de descanso": 65.38371647509578,
-        "Kits primera infancia": 66.15574712643678
+        "Agua": 66.0,
+        "Alimentos": 65.54,
+        "Kits de aseo": 65,
+        "Kits de cocina": 65,
+        "Kits de descanso": 65,
+        "Kits primera infancia": 66
       },
       "reserva": {
         "Agua": 2,
@@ -86,43 +86,43 @@
     },
     {
       "nombre": "C3",
-      "capacidad_despacho": 302.7664137931035,
+      "capacidad_despacho": 300.37,
       "activo": true,
       "inventario": {
-        "Agua": 55.743103448275875,
-        "Alimentos": 55.339655172413806,
-        "Kits de aseo": 54.93620689655174,
-        "Kits de cocina": 55.60862068965518,
-        "Kits de descanso": 55.20517241379311,
-        "Kits primera infancia": 55.87758620689655
+        "Agua": 55.74,
+        "Alimentos": 55.34,
+        "Kits de aseo": 54,
+        "Kits de cocina": 55,
+        "Kits de descanso": 55,
+        "Kits primera infancia": 55
       },
       "reserva": {}
     },
     {
       "nombre": "C4",
-      "capacidad_despacho": 382.2472183908046,
+      "capacidad_despacho": 380.48,
       "activo": true,
       "inventario": {
-        "Agua": 68.13045977011495,
-        "Alimentos": 67.63735632183909,
-        "Kits de aseo": 67.14425287356323,
-        "Kits de cocina": 67.966091954023,
-        "Kits de descanso": 67.47298850574713,
-        "Kits primera infancia": 68.2948275862069
+        "Agua": 68.13,
+        "Alimentos": 67.64,
+        "Kits de aseo": 67,
+        "Kits de cocina": 67,
+        "Kits de descanso": 67,
+        "Kits primera infancia": 68
       },
       "reserva": {}
     },
     {
       "nombre": "C5",
-      "capacidad_despacho": 313.9522222222222,
+      "capacidad_despacho": 313.06,
       "activo": true,
       "inventario": {
-        "Agua": 61.87222222222223,
-        "Alimentos": 61.4388888888889,
-        "Kits de aseo": 61.00555555555556,
-        "Kits de cocina": 61.72777777777778,
-        "Kits de descanso": 61.29444444444444,
-        "Kits primera infancia": 62.016666666666666
+        "Agua": 61.87,
+        "Alimentos": 61.44,
+        "Kits de aseo": 61,
+        "Kits de cocina": 61,
+        "Kits de descanso": 61,
+        "Kits primera infancia": 62
       },
       "reserva": {
         "Agua": 2,
@@ -135,43 +135,43 @@
     },
     {
       "nombre": "C6",
-      "capacidad_despacho": 271.09731800766286,
+      "capacidad_despacho": 269.15,
       "activo": true,
       "inventario": {
-        "Agua": 51.61398467432951,
-        "Alimentos": 51.2404214559387,
-        "Kits de aseo": 50.8668582375479,
-        "Kits de cocina": 51.48946360153258,
-        "Kits de descanso": 51.11590038314176,
-        "Kits primera infancia": 51.73850574712644
+        "Agua": 51.61,
+        "Alimentos": 51.24,
+        "Kits de aseo": 50,
+        "Kits de cocina": 51,
+        "Kits de descanso": 51,
+        "Kits primera infancia": 51
       },
       "reserva": {}
     },
     {
       "nombre": "C7",
-      "capacidad_despacho": 347.6206973180077,
+      "capacidad_despacho": 346.29,
       "activo": true,
       "inventario": {
-        "Agua": 64.00134099616858,
-        "Alimentos": 63.538122605363995,
-        "Kits de aseo": 63.074904214559396,
-        "Kits de cocina": 63.8469348659004,
-        "Kits de descanso": 63.38371647509579,
-        "Kits primera infancia": 64.15574712643678
+        "Agua": 64.0,
+        "Alimentos": 63.54,
+        "Kits de aseo": 63,
+        "Kits de cocina": 63,
+        "Kits de descanso": 63,
+        "Kits primera infancia": 64
       },
       "reserva": {}
     },
     {
       "nombre": "C8",
-      "capacidad_despacho": 324.02772413793105,
+      "capacidad_despacho": 321.56,
       "activo": true,
       "inventario": {
-        "Agua": 57.743103448275875,
-        "Alimentos": 57.339655172413806,
-        "Kits de aseo": 56.93620689655174,
-        "Kits de cocina": 57.60862068965518,
-        "Kits de descanso": 57.20517241379311,
-        "Kits primera infancia": 57.87758620689655
+        "Agua": 57.74,
+        "Alimentos": 57.34,
+        "Kits de aseo": 56,
+        "Kits de cocina": 57,
+        "Kits de descanso": 57,
+        "Kits primera infancia": 57
       },
       "reserva": {
         "Agua": 2,
@@ -184,15 +184,15 @@
     },
     {
       "nombre": "C9",
-      "capacidad_despacho": 345.6490804597702,
+      "capacidad_despacho": 344.05,
       "activo": true,
       "inventario": {
-        "Agua": 68.13045977011495,
-        "Alimentos": 67.63735632183909,
-        "Kits de aseo": 67.14425287356323,
-        "Kits de cocina": 67.966091954023,
-        "Kits de descanso": 67.47298850574713,
-        "Kits primera infancia": 68.2948275862069
+        "Agua": 68.13,
+        "Alimentos": 67.64,
+        "Kits de aseo": 67,
+        "Kits de cocina": 67,
+        "Kits de descanso": 67,
+        "Kits primera infancia": 68
       },
       "reserva": {}
     },

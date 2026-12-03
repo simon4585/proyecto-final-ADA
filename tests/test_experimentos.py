@@ -1,4 +1,5 @@
 import csv
+import math
 import sys
 import tempfile
 from pathlib import Path
@@ -53,6 +54,22 @@ def test_instancias_tienen_tamanos_diferentes():
         )
     for nombre in ("mediana", "grande", "estres"):
         escenario = instancias[nombre]
+        tipos_indivisibles = {
+            tipo.nombre for tipo in escenario.tipos if tipo.indivisible
+        }
+        assert all(
+            (
+                cantidad == math.floor(cantidad)
+                if tipo in tipos_indivisibles
+                else cantidad == round(cantidad, 2)
+            )
+            for centro in escenario.centros
+            for tipo, cantidad in centro.inventario.items()
+        )
+        assert all(
+            centro.capacidad_despacho == round(centro.capacidad_despacho, 2)
+            for centro in escenario.centros
+        )
         demanda = sum(sum(z.demanda.values()) for z in escenario.zonas)
         oferta = sum(
             max(0, c.inventario.get(t.nombre, 0) - c.reserva.get(t.nombre, 0))

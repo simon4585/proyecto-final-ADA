@@ -47,27 +47,27 @@
   "centros": [
     {
       "nombre": "C1",
-      "capacidad_despacho": 192.67266949152543,
+      "capacidad_despacho": 190.69,
       "activo": true,
       "inventario": {
-        "Agua": 45.99576271186441,
-        "Alimentos": 44.34322033898306,
-        "Kits de aseo": 44.89406779661017,
-        "Kits de cocina": 45.44491525423729,
-        "Kits de descanso": 45.99576271186441
+        "Agua": 46.0,
+        "Alimentos": 44.34,
+        "Kits de aseo": 44,
+        "Kits de cocina": 45,
+        "Kits de descanso": 45
       },
       "reserva": {}
     },
     {
       "nombre": "C2",
-      "capacidad_despacho": 256.14637288135594,
+      "capacidad_despacho": 255.22,
       "activo": true,
       "inventario": {
-        "Agua": 59.03474576271187,
-        "Alimentos": 56.98559322033899,
-        "Kits de aseo": 57.66864406779662,
-        "Kits de cocina": 58.35169491525424,
-        "Kits de descanso": 59.03474576271187
+        "Agua": 59.03,
+        "Alimentos": 56.99,
+        "Kits de aseo": 57,
+        "Kits de cocina": 58,
+        "Kits de descanso": 59
       },
       "reserva": {
         "Agua": 2,
@@ -92,27 +92,27 @@
     },
     {
       "nombre": "C4",
-      "capacidad_despacho": 281.25676271186444,
+      "capacidad_despacho": 279.41,
       "activo": true,
       "inventario": {
-        "Agua": 60.71440677966102,
-        "Alimentos": 58.53305084745763,
-        "Kits de aseo": 59.26016949152543,
-        "Kits de cocina": 59.98728813559322,
-        "Kits de descanso": 60.71440677966102
+        "Agua": 60.71,
+        "Alimentos": 58.53,
+        "Kits de aseo": 59,
+        "Kits de cocina": 59,
+        "Kits de descanso": 60
       },
       "reserva": {}
     },
     {
       "nombre": "C5",
-      "capacidad_despacho": 232.0002966101695,
+      "capacidad_despacho": 231.03,
       "activo": true,
       "inventario": {
-        "Agua": 55.35508474576271,
-        "Alimentos": 53.43813559322034,
-        "Kits de aseo": 54.0771186440678,
-        "Kits de cocina": 54.71610169491525,
-        "Kits de descanso": 55.35508474576271
+        "Agua": 55.36,
+        "Alimentos": 53.44,
+        "Kits de aseo": 54,
+        "Kits de cocina": 54,
+        "Kits de descanso": 55
       },
       "reserva": {
         "Agua": 2,

@@ -69,9 +69,11 @@ class Aplicacion:
     def __init__(self, raiz):
         self.raiz = raiz
         self.raiz.title("Sistema de ayuda humanitaria")
-        self.raiz.geometry("1120x700")
+        self.raiz.geometry("1180x740")
         self.raiz.minsize(800, 560)
         self.raiz.resizable(True, True)
+        self.raiz.configure(background="#F2F6FA")
+        self.configurar_estilos()
         self.escenario = Escenario()
         self.resultado = None
         self.tipo_editando = None
@@ -82,16 +84,29 @@ class Aplicacion:
         self._cargar_alfa_en_campo = True
         self._firma_resultado = None
 
-        barra = ttk.Frame(raiz)
-        barra.pack(fill="x", padx=8, pady=8)
-        ttk.Button(barra, text="Cargar JSON", command=self.cargar_json).pack(side="left", padx=3)
-        ttk.Button(barra, text="Cargar CSV", command=self.cargar_csv).pack(side="left", padx=3)
-        ttk.Button(barra, text="Guardar JSON", command=self.guardar_json).pack(side="left", padx=3)
-        ttk.Button(barra, text="Exportar CSV", command=self.exportar_csv).pack(side="left", padx=3)
-        ttk.Button(barra, text="Optimizar", command=self.optimizar).pack(side="right", padx=3)
+        encabezado = ttk.Frame(raiz, style="App.TFrame")
+        encabezado.pack(fill="x", padx=20, pady=(16, 4))
+        ttk.Label(
+            encabezado, text="Sistema de ayuda humanitaria", style="Title.TLabel"
+        ).pack(anchor="w")
+        ttk.Label(
+            encabezado,
+            text="Planificación y optimización de distribución",
+            style="Subtitle.TLabel",
+        ).pack(anchor="w", pady=(2, 0))
+
+        barra = ttk.Frame(raiz, style="App.TFrame")
+        barra.pack(fill="x", padx=16, pady=(10, 4))
+        ttk.Button(barra, text="Cargar JSON", command=self.cargar_json).pack(side="left", padx=4)
+        ttk.Button(barra, text="Cargar CSV", command=self.cargar_csv).pack(side="left", padx=4)
+        ttk.Button(barra, text="Guardar JSON", command=self.guardar_json).pack(side="left", padx=4)
+        ttk.Button(barra, text="Exportar CSV", command=self.exportar_csv).pack(side="left", padx=4)
+        ttk.Button(
+            barra, text="Optimizar", command=self.optimizar, style="Accent.TButton"
+        ).pack(side="right", padx=4)
 
         cuaderno = ttk.Notebook(raiz)
-        cuaderno.pack(fill="both", expand=True, padx=8, pady=8)
+        cuaderno.pack(fill="both", expand=True, padx=16, pady=(4, 16))
         self.cuaderno = cuaderno
         self.tab_tipo = ttk.Frame(cuaderno)
         self.tab_prioridad = ttk.Frame(cuaderno)
@@ -115,13 +130,96 @@ class Aplicacion:
         self.crear_resultados()
         self.refrescar_todo()
 
+    def configurar_estilos(self):
+        colores = {
+            "fondo": "#F2F6FA",
+            "superficie": "#FFFFFF",
+            "texto": "#243447",
+            "secundario": "#66788A",
+            "borde": "#D8E2EC",
+            "acento": "#287D8E",
+            "acento_hover": "#216B7A",
+            "seleccion": "#DCEEF2",
+        }
+        estilo = ttk.Style(self.raiz)
+        if "clam" in estilo.theme_names():
+            estilo.theme_use("clam")
+
+        for nombre in (
+            "TkDefaultFont", "TkTextFont", "TkMenuFont", "TkHeadingFont",
+            "TkCaptionFont", "TkSmallCaptionFont", "TkIconFont", "TkTooltipFont",
+        ):
+            fuente = tkfont.nametofont(nombre)
+            fuente.configure(family="Segoe UI", size=10)
+        tkfont.nametofont("TkHeadingFont").configure(size=10, weight="bold")
+
+        estilo.configure(".", font=("Segoe UI", 10), foreground=colores["texto"])
+        estilo.configure("TFrame", background=colores["fondo"])
+        estilo.configure("App.TFrame", background=colores["fondo"])
+        estilo.configure("Title.TLabel", background=colores["fondo"],
+                         foreground=colores["texto"], font=("Segoe UI", 20, "bold"))
+        estilo.configure("Subtitle.TLabel", background=colores["fondo"],
+                         foreground=colores["secundario"], font=("Segoe UI", 10))
+        estilo.configure("TLabel", background=colores["fondo"],
+                         foreground=colores["texto"], padding=(2, 3))
+        estilo.configure("TButton", padding=(12, 7), borderwidth=0,
+                         background=colores["superficie"], foreground=colores["texto"])
+        estilo.map(
+            "TButton",
+            background=[
+                ("pressed", "#DCE6ED"),
+                ("active", "#E6F0F4"),
+            ],
+            foreground=[("disabled", "#9AA8B5")],
+        )
+        estilo.configure("Accent.TButton", padding=(16, 8), borderwidth=0,
+                         background=colores["acento"], foreground="#FFFFFF",
+                         font=("Segoe UI", 10, "bold"))
+        estilo.map(
+            "Accent.TButton",
+            background=[
+                ("pressed", colores["acento_hover"]),
+                ("active", colores["acento_hover"]),
+            ],
+            foreground=[("disabled", "#DCE6ED")],
+        )
+        estilo.configure("TEntry", padding=(8, 7), fieldbackground=colores["superficie"],
+                         bordercolor=colores["borde"], lightcolor=colores["borde"],
+                         darkcolor=colores["borde"])
+        estilo.configure("TCombobox", padding=(7, 6), fieldbackground=colores["superficie"],
+                         bordercolor=colores["borde"], lightcolor=colores["borde"],
+                         darkcolor=colores["borde"])
+        estilo.configure("TCheckbutton", background=colores["fondo"], padding=4)
+        estilo.configure("TNotebook", background=colores["fondo"], borderwidth=0,
+                         tabmargins=(2, 5, 2, 0))
+        estilo.configure("TNotebook.Tab", padding=(15, 9), background="#E7EEF4",
+                         foreground=colores["secundario"])
+        estilo.map(
+            "TNotebook.Tab",
+            background=[("selected", colores["superficie"]), ("active", "#DCEEF2")],
+            foreground=[("selected", colores["acento"]), ("active", colores["texto"])],
+        )
+        estilo.configure("Treeview", background=colores["superficie"],
+                         fieldbackground=colores["superficie"],
+                         foreground=colores["texto"], rowheight=30,
+                         bordercolor=colores["borde"])
+        estilo.map("Treeview", background=[("selected", colores["seleccion"])],
+                   foreground=[("selected", colores["texto"])])
+        estilo.configure("Treeview.Heading", background="#E7EEF4",
+                         foreground=colores["texto"], font=("Segoe UI", 10, "bold"),
+                         padding=(8, 8), relief="flat")
+        estilo.map("Treeview.Heading", background=[("active", "#DCE7EF")])
+        estilo.configure("Metric.TLabel", background=colores["superficie"],
+                         foreground=colores["texto"], padding=(14, 11),
+                         font=("Segoe UI", 10, "bold"))
+
     def crear_tabla(self, padre, columnas, altura=None, expandir=True):
         marco = ttk.Frame(padre)
         marco.pack(
             fill="both" if expandir else "x",
             expand=expandir,
-            padx=8,
-            pady=4,
+            padx=12,
+            pady=8,
         )
         opciones = {"columns": columnas, "show": "headings"}
         if altura is not None:
@@ -174,15 +272,17 @@ class Aplicacion:
 
     def crear_tipos(self):
         form = ttk.Frame(self.tab_tipo)
-        form.pack(fill="x", pady=8)
+        form.pack(fill="x", padx=12, pady=12)
         ttk.Label(form, text="Nombre").grid(row=0, column=0)
         ttk.Label(form, text="Indivisible").grid(row=0, column=1)
         self.tipo_nombre = ttk.Entry(form, width=20)
         self.tipo_indivisible = tk.BooleanVar()
-        self.tipo_nombre.grid(row=1, column=0, padx=4)
+        self.tipo_nombre.grid(row=1, column=0, padx=5, pady=4)
         ttk.Checkbutton(form, variable=self.tipo_indivisible).grid(row=1, column=1)
-        self.boton_tipo = ttk.Button(form, text="Agregar", command=self.agregar_tipo)
-        self.boton_tipo.grid(row=1, column=2, padx=4)
+        self.boton_tipo = ttk.Button(
+            form, text="Agregar", command=self.agregar_tipo, style="Accent.TButton"
+        )
+        self.boton_tipo.grid(row=1, column=2, padx=5, pady=4)
         ttk.Button(form, text="Editar", command=self.editar_tipo).grid(row=1, column=3)
         ttk.Button(form, text="Eliminar", command=self.eliminar_tipo).grid(row=1, column=4)
 
@@ -258,24 +358,26 @@ class Aplicacion:
 
     def crear_prioridades(self):
         form = ttk.Frame(self.tab_prioridad)
-        form.pack(fill="x", pady=8)
+        form.pack(fill="x", padx=12, pady=12)
         labels = ["Nombre", "Peso", "Crítica"]
         for col, label in enumerate(labels):
             ttk.Label(form, text=label).grid(row=0, column=col)
         self.prioridad_nombre = ttk.Entry(form, width=20)
         self.prioridad_peso = ttk.Entry(form, width=10)
         self.prioridad_critica = tk.BooleanVar()
-        self.prioridad_nombre.grid(row=1, column=0, padx=4)
-        self.prioridad_peso.grid(row=1, column=1)
+        self.prioridad_nombre.grid(row=1, column=0, padx=5, pady=4)
+        self.prioridad_peso.grid(row=1, column=1, padx=5, pady=4)
         ttk.Checkbutton(form, variable=self.prioridad_critica).grid(row=1, column=2)
-        self.boton_prioridad = ttk.Button(form, text="Agregar", command=self.agregar_prioridad)
-        self.boton_prioridad.grid(row=1, column=3, padx=4)
+        self.boton_prioridad = ttk.Button(
+            form, text="Agregar", command=self.agregar_prioridad, style="Accent.TButton"
+        )
+        self.boton_prioridad.grid(row=1, column=3, padx=5, pady=4)
         ttk.Button(form, text="Editar", command=self.editar_prioridad).grid(row=1, column=4)
         ttk.Button(form, text="Eliminar", command=self.eliminar_prioridad).grid(row=1, column=5)
         ttk.Label(form, text="Alfa mínimo zonas críticas").grid(row=2, column=0, pady=8)
         self.alfa = ttk.Entry(form, width=10)
         self.alfa.insert(0, "0.3")
-        self.alfa.grid(row=2, column=1)
+        self.alfa.grid(row=2, column=1, padx=5, pady=4)
         self.alfa.bind("<FocusOut>", lambda evento: self.aplicar_alfa_de_campo())
 
         self.lista_prioridades = self.crear_tabla(
@@ -368,7 +470,7 @@ class Aplicacion:
 
     def crear_centros(self):
         form = ttk.Frame(self.tab_centro)
-        form.pack(fill="x", pady=8)
+        form.pack(fill="x", padx=12, pady=12)
         ttk.Label(form, text="Nombre").grid(row=0, column=0)
         ttk.Label(form, text="Capacidad").grid(row=0, column=1)
         ttk.Label(form, text="Inventario (Agua=100,...)").grid(row=0, column=2)
@@ -378,13 +480,15 @@ class Aplicacion:
         self.centro_inventario = ttk.Entry(form, width=28)
         self.centro_reserva = ttk.Entry(form, width=20)
         self.centro_activo = tk.BooleanVar(value=True)
-        self.centro_nombre.grid(row=1, column=0, padx=4)
-        self.centro_capacidad.grid(row=1, column=1)
-        self.centro_inventario.grid(row=1, column=2)
-        self.centro_reserva.grid(row=1, column=3)
+        self.centro_nombre.grid(row=1, column=0, padx=5, pady=4)
+        self.centro_capacidad.grid(row=1, column=1, padx=5, pady=4)
+        self.centro_inventario.grid(row=1, column=2, padx=5, pady=4)
+        self.centro_reserva.grid(row=1, column=3, padx=5, pady=4)
         ttk.Checkbutton(form, text="Activo", variable=self.centro_activo).grid(row=1, column=4)
-        self.boton_centro = ttk.Button(form, text="Agregar", command=self.agregar_centro)
-        self.boton_centro.grid(row=1, column=5, padx=4)
+        self.boton_centro = ttk.Button(
+            form, text="Agregar", command=self.agregar_centro, style="Accent.TButton"
+        )
+        self.boton_centro.grid(row=1, column=5, padx=5, pady=4)
         ttk.Button(form, text="Editar", command=self.editar_centro).grid(row=1, column=6)
         ttk.Button(form, text="Eliminar", command=self.eliminar_centro).grid(row=1, column=7)
 
@@ -471,7 +575,7 @@ class Aplicacion:
 
     def crear_zonas(self):
         form = ttk.Frame(self.tab_zona)
-        form.pack(fill="x", pady=8)
+        form.pack(fill="x", padx=12, pady=12)
         ttk.Label(form, text="Nombre").grid(row=0, column=0)
         ttk.Label(form, text="Población").grid(row=0, column=1)
         ttk.Label(form, text="Prioridad").grid(row=0, column=2)
@@ -480,12 +584,14 @@ class Aplicacion:
         self.zona_poblacion = ttk.Entry(form, width=10)
         self.zona_prioridad = ttk.Combobox(form, width=16, state="readonly")
         self.zona_demanda = ttk.Entry(form, width=28)
-        self.zona_nombre.grid(row=1, column=0, padx=4)
-        self.zona_poblacion.grid(row=1, column=1)
-        self.zona_prioridad.grid(row=1, column=2)
-        self.zona_demanda.grid(row=1, column=3)
-        self.boton_zona = ttk.Button(form, text="Agregar", command=self.agregar_zona)
-        self.boton_zona.grid(row=1, column=4, padx=4)
+        self.zona_nombre.grid(row=1, column=0, padx=5, pady=4)
+        self.zona_poblacion.grid(row=1, column=1, padx=5, pady=4)
+        self.zona_prioridad.grid(row=1, column=2, padx=5, pady=4)
+        self.zona_demanda.grid(row=1, column=3, padx=5, pady=4)
+        self.boton_zona = ttk.Button(
+            form, text="Agregar", command=self.agregar_zona, style="Accent.TButton"
+        )
+        self.boton_zona.grid(row=1, column=4, padx=5, pady=4)
         ttk.Button(form, text="Editar", command=self.editar_zona).grid(row=1, column=5)
         ttk.Button(form, text="Eliminar", command=self.eliminar_zona).grid(row=1, column=6)
 
@@ -565,7 +671,7 @@ class Aplicacion:
 
     def crear_rutas(self):
         form = ttk.Frame(self.tab_ruta)
-        form.pack(fill="x", pady=8)
+        form.pack(fill="x", padx=12, pady=12)
         ttk.Label(form, text="Origen").grid(row=0, column=0)
         ttk.Label(form, text="Destino").grid(row=0, column=1)
         ttk.Label(form, text="Costo").grid(row=0, column=2)
@@ -575,13 +681,15 @@ class Aplicacion:
         self.ruta_costo = ttk.Entry(form, width=10)
         self.ruta_capacidad = ttk.Entry(form, width=10)
         self.ruta_disponible = tk.BooleanVar(value=True)
-        self.ruta_origen.grid(row=1, column=0)
-        self.ruta_destino.grid(row=1, column=1)
-        self.ruta_costo.grid(row=1, column=2)
-        self.ruta_capacidad.grid(row=1, column=3)
+        self.ruta_origen.grid(row=1, column=0, padx=5, pady=4)
+        self.ruta_destino.grid(row=1, column=1, padx=5, pady=4)
+        self.ruta_costo.grid(row=1, column=2, padx=5, pady=4)
+        self.ruta_capacidad.grid(row=1, column=3, padx=5, pady=4)
         ttk.Checkbutton(form, text="Disponible", variable=self.ruta_disponible).grid(row=1, column=4)
-        self.boton_ruta = ttk.Button(form, text="Agregar", command=self.agregar_ruta)
-        self.boton_ruta.grid(row=1, column=5, padx=4)
+        self.boton_ruta = ttk.Button(
+            form, text="Agregar", command=self.agregar_ruta, style="Accent.TButton"
+        )
+        self.boton_ruta.grid(row=1, column=5, padx=5, pady=4)
         ttk.Button(form, text="Editar", command=self.editar_ruta).grid(row=1, column=6)
         ttk.Button(form, text="Eliminar", command=self.eliminar_ruta).grid(row=1, column=7)
         ttk.Button(form, text="Bloquear/Habilitar", command=self.cambiar_ruta).grid(row=1, column=8)
@@ -703,7 +811,7 @@ class Aplicacion:
 
     def crear_resultados(self):
         indicadores = ttk.Frame(self.tab_resultado)
-        indicadores.pack(fill="x", padx=8, pady=8)
+        indicadores.pack(fill="x", padx=12, pady=12)
         self.aviso_resultado = ttk.Label(
             self.tab_resultado,
             text="",
@@ -711,16 +819,17 @@ class Aplicacion:
         )
         self.aviso_resultado.pack(fill="x", padx=8)
         self.indicadores = [
-            ttk.Label(indicadores, text="Estado:"),
-            ttk.Label(indicadores, text="Cobertura global:"),
-            ttk.Label(indicadores, text="Costo total:"),
-            ttk.Label(indicadores, text="Tiempo:"),
+            ttk.Label(indicadores, text="Estado:", style="Metric.TLabel"),
+            ttk.Label(indicadores, text="Cobertura global:", style="Metric.TLabel"),
+            ttk.Label(indicadores, text="Costo total:", style="Metric.TLabel"),
+            ttk.Label(indicadores, text="Tiempo:", style="Metric.TLabel"),
         ]
         for indice, etiqueta in enumerate(self.indicadores):
-            etiqueta.grid(row=0, column=indice, padx=18)
+            etiqueta.grid(row=0, column=indice, padx=6, sticky="ew")
+            indicadores.grid_columnconfigure(indice, weight=1)
 
         detalle = ttk.Notebook(self.tab_resultado)
-        detalle.pack(fill="both", expand=True, padx=8, pady=4)
+        detalle.pack(fill="both", expand=True, padx=12, pady=(0, 12))
 
         tab_resumen = ttk.Frame(detalle)
         tab_envios = ttk.Frame(detalle)
@@ -735,7 +844,11 @@ class Aplicacion:
 
         resumen_frame = ttk.Frame(tab_resumen)
         resumen_frame.pack(fill="both", expand=True, padx=8, pady=8)
-        self.texto_resultado = tk.Text(resumen_frame, height=12, wrap="word")
+        self.texto_resultado = tk.Text(
+            resumen_frame, height=12, wrap="word", font=("Segoe UI", 10),
+            bg="#FFFFFF", fg="#243447", insertbackground="#287D8E",
+            relief="flat", padx=14, pady=12,
+        )
         barra_resumen = ttk.Scrollbar(
             resumen_frame, orient="vertical", command=self.texto_resultado.yview
         )
@@ -772,7 +885,9 @@ class Aplicacion:
             self.tabla_centros.heading(nombre, text=titulo)
         cobertura_frame = ttk.Frame(tab_cobertura)
         cobertura_frame.pack(fill="both", expand=True, padx=8, pady=8)
-        self.canvas_cobertura = tk.Canvas(cobertura_frame, bg="white")
+        self.canvas_cobertura = tk.Canvas(
+            cobertura_frame, bg="#FFFFFF", highlightthickness=0
+        )
         barra_vertical = ttk.Scrollbar(
             cobertura_frame, orient="vertical", command=self.canvas_cobertura.yview
         )
@@ -835,7 +950,7 @@ class Aplicacion:
         for izquierda, derecha, texto in encabezados:
             canvas.create_rectangle(
                 izquierda, 0, derecha, alto_cabecera,
-                fill="#f0f0f0", outline="#c8c8c8", tags=("encabezado",),
+                fill="#E7EEF4", outline="#D8E2EC", tags=("encabezado",),
             )
             canvas.create_text(
                 (izquierda + derecha) / 2,
@@ -847,13 +962,13 @@ class Aplicacion:
         ancho_texto = max(0, ancho_porcentaje - 28)
         for indice, (grupo, nombre, porcentaje) in enumerate(filas):
             y = alto_cabecera + indice * alto_fila
-            color_fila = "white" if indice % 2 == 0 else "#f8f8f8"
+            color_fila = "#FFFFFF" if indice % 2 == 0 else "#F7FAFC"
             canvas.create_rectangle(
                 x_inicio, y, x_fin, y + alto_fila,
-                fill=color_fila, outline="#d5d5d5",
+                fill=color_fila, outline="#D8E2EC",
             )
-            canvas.create_line(x_grupo, y, x_grupo, y + alto_fila, fill="#d5d5d5")
-            canvas.create_line(x_nombre, y, x_nombre, y + alto_fila, fill="#d5d5d5")
+            canvas.create_line(x_grupo, y, x_grupo, y + alto_fila, fill="#D8E2EC")
+            canvas.create_line(x_nombre, y, x_nombre, y + alto_fila, fill="#D8E2EC")
             canvas.create_text(
                 x_inicio + 10, y + alto_fila / 2, text=grupo, anchor="w"
             )
@@ -867,13 +982,13 @@ class Aplicacion:
             y_barra = y + (alto_fila - 18) / 2
             canvas.create_rectangle(
                 x_barra, y_barra, x_barra + ancho_barra, y_barra + 18,
-                fill="#e8e8e8", outline="#b5b5b5", tags=("porcentaje_barra",),
+                fill="#E7EEF4", outline="#D8E2EC", tags=("porcentaje_barra",),
             )
             ancho_lleno = ancho_barra * porcentaje / 100
             if ancho_lleno > 0:
                 canvas.create_rectangle(
                     x_barra, y_barra, x_barra + ancho_lleno, y_barra + 18,
-                    fill="#4a90d9", outline="", tags=("porcentaje_relleno",),
+                    fill="#287D8E", outline="", tags=("porcentaje_relleno",),
                 )
             texto = f"{porcentaje:.2f}%"
             if ancho_lleno >= fuente.measure(texto) + 14:
