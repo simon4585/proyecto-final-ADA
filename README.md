@@ -3,6 +3,10 @@
 Aplicación de programación lineal entera para distribuir ayuda desde centros
 hacia zonas afectadas con PuLP, HiGHS y una interfaz tkinter.
 
+## integrantes
+- Simon David Tarazona Melo - 2459421
+- Karen Andrea Sanabria Gonzáles - 2459413
+
 ## Requisitos
 
 - Python 3.11 o superior.
